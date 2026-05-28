@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AppBlocker — Política de Privacidad</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0f1f3d;
+    --navy2: #1a3560;
+    --blue: #2563eb;
+    --blue2: #1e40af;
+    --white: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --light: #f8fafc;
+    --border: #e2e8f0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 55%, var(--blue2) 100%);
+    padding: 64px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 0%, rgba(37,99,235,0.3) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .app-icon {
+    width: 96px;
+    height: 96px;
+    border-radius: 22px;
+    margin: 0 auto 24px;
+    display: block;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    animation: fadeDown 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--white);
+    margin-bottom: 8px;
+    animation: fadeDown 0.7s 0.1s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    animation: fadeDown 0.7s 0.2s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  /* CONTENT */
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #eff6ff;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+  }
+
+  .badge svg { flex-shrink: 0; }
+
+  .section {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .section:nth-child(2) { animation-delay: 0.05s; }
+  .section:nth-child(3) { animation-delay: 0.1s; }
+  .section:nth-child(4) { animation-delay: 0.15s; }
+  .section:nth-child(5) { animation-delay: 0.2s; }
+
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--navy));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .section p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .highlight-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .highlight-box svg { flex-shrink: 0; margin-top: 1px; }
+
+  .highlight-box p {
+    font-size: 14px;
+    color: var(--blue2);
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  /* Permissions list */
+  .perm-list {
+    list-style: none;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .perm-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--light);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .perm-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .perm-item-content strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .perm-item-content span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Contact */
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    background: linear-gradient(135deg, var(--blue), var(--navy));
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 12px;
+    transition: opacity 0.2s;
+  }
+
+  .contact-link:hover { opacity: 0.9; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 28px; }
+    .section { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <img src="icon.png" alt="AppBlocker" class="app-icon"/>
+    <h1>AppBlocker</h1>
+    <p>Política de Privacidad</p>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="badge">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Tu privacidad está protegida
+  </div>
+
+  <div class="section">
+    <div class="section-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <h2>Sin recopilación de datos</h2>
+    <p>AppBlocker no recopila, almacena ni transmite ningún dato personal del usuario. Todo funciona completamente de forma local en tu dispositivo.</p>
+    <div class="highlight-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <p>No hay servidores. No hay analytics. No hay anuncios. Tus datos nunca salen de tu teléfono.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <h2>Almacenamiento local</h2>
+    <p>Los límites de tiempo y horarios que configuras se guardan exclusivamente en la memoria de tu dispositivo mediante SharedPreferences de Android. Nadie más tiene acceso a esta información.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    </div>
+    <h2>Permisos necesarios</h2>
+    <p>AppBlocker necesita 3 permisos para funcionar. Todos se usan exclusivamente para el propósito descrito:</p>
+    <ul class="perm-list">
+      <li class="perm-item">
+        <div class="perm-dot"></div>
+        <div class="perm-item-content">
+          <strong>Estadísticas de uso</strong>
+          <span>Para medir cuánto tiempo usas cada app durante el día y aplicar los límites que configures.</span>
+        </div>
+      </li>
+      <li class="perm-item">
+        <div class="perm-dot"></div>
+        <div class="perm-item-content">
+          <strong>Mostrar sobre otras apps</strong>
+          <span>Para mostrar la pantalla de bloqueo cuando superas el límite de tiempo o estás en un horario de pausa.</span>
+        </div>
+      </li>
+      <li class="perm-item">
+        <div class="perm-dot"></div>
+        <div class="perm-item-content">
+          <strong>Accesibilidad</strong>
+          <span>Para detectar qué app está en primer plano. No se lee ni almacena ningún contenido de tus apps.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </div>
+    <h2>Sin terceros</h2>
+    <p>AppBlocker no comparte ningún dato con terceros. No utilizamos servicios de análisis, publicidad, ni ninguna librería que transmita información fuera del dispositivo.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </div>
+    <h2>Contacto</h2>
+    <p>Si tienes alguna pregunta sobre esta política de privacidad o sobre el funcionamiento de AppBlocker, escríbenos.</p>
+    <a href="mailto:albertoggm1+appblocker@gmail.com" class="contact-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      albertoggm1+appblocker@gmail.com
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  AppBlocker &copy; 2025 &nbsp;·&nbsp; Última actualización: Mayo 2025
+</footer>
+
+</body>
+</html>
